@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang, CMake and Qt 6
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake qt6-base-dev
+
+      - name: Build with plain clang++ (console game + tests)
+        run: bash build.sh
+
+      - name: Build everything with CMake (incl. Qt GUI)
+        run: |
+          cmake -S . -B build -DCMAKE_CXX_COMPILER=clang++
+          cmake --build build -j2
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure

@@ -1,7 +1,9 @@
+# Build output
 build/
+bin/
 *.o
 *.exe
-tictactoe
-tests/tests
+
+# Editors
 .vscode/
 .idea/

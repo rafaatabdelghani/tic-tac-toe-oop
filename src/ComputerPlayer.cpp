@@ -1,19 +1,23 @@
-#include "ComputerPlayer.h"
+#include "ComputerPlayer.hpp"
 
 #include <stdexcept>
 
-ComputerPlayer::ComputerPlayer(char symbol, std::unique_ptr<Strategy> strategy)
-    : Player("Computer", symbol), strategy_(std::move(strategy)) {
-    if (!strategy_) throw std::invalid_argument("Strategy must not be null");
-}
+namespace ttt {
 
-int ComputerPlayer::chooseMove(const Board& board) {
-    return strategy_->pickMove(board, symbol_);
+ComputerPlayer::ComputerPlayer(Symbol symbol, std::unique_ptr<Strategy> strategy, std::string name)
+    : Player(symbol, std::move(name)) {
+    setStrategy(std::move(strategy));
 }
 
 void ComputerPlayer::setStrategy(std::unique_ptr<Strategy> strategy) {
-    if (!strategy) throw std::invalid_argument("Strategy must not be null");
-    strategy_ = std::move(strategy);
+    if (!strategy) {
+        throw std::invalid_argument("ComputerPlayer::setStrategy: strategy must not be null");
+    }
+    strategy_ = std::move(strategy);  // previous strategy destroyed here (RAII)
 }
 
-std::string ComputerPlayer::strategyName() const { return strategy_->name(); }
+Move ComputerPlayer::chooseMove(const Board& board) const {
+    return strategy_->selectMove(board, symbol(), opponent(symbol()));
+}
+
+}  // namespace ttt
