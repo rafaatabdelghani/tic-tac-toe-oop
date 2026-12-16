@@ -342,7 +342,3 @@ AI=O second: 569 games, 386 AI wins, 183 draws, 0 losses
 * **Players**: strategy swap at runtime and null rejection; move parsing; re-prompting on bad input; quit and EOF.
 * **GameSession** (the GUI's model): a win is scored exactly once and blocks further moves; invalid clicks don't advance the turn; the computer opens when it should; New Round keeps the scores and Reset Score zeroes them; side and difficulty changes; an exhaustive check, through the GUI's own API, that Hard never loses.
 * **Game**: scripted PvP sessions that check win/draw scoring, that New Round keeps scores, that Reset Score zeroes them, that Hard never loses in a PvC round, and that `changeDifficulty` is rejected in PvP.
-
-## Notes
-* Colors use standard ANSI escapes. They work in Linux and macOS terminals and in Windows Terminal. On the legacy Windows console, use `--no-color`. The board's box-drawing characters need a UTF-8 terminal.
-* Strict turn order (X/O alternation) is enforced by `Game`, not by `Board`. That lets `Board` represent any position, which the tests and the AI's search both need. Rule enforcement on the board itself is limited to bounds, occupancy and game-over.
